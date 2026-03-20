@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Automotive Network Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+<style>
+:root{
+  --bg:#f5f7fb;
+  --panel:#ffffff;
+  --line:#d0d7e6;
+  --txt:#111827;
+  --muted:#6b7280;
+  --accent:#2563eb;
+  --success:#16a34a;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--txt);
+  font-family:"Inter",sans-serif;
+  font-size:15px;
+  line-height:1.5;
+}
+
+/* Header + nav */
+
+.header{
+  background:linear-gradient(135deg,#ffffff,#e4ecff);
+  padding:16px 24px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+.logo{
+  font-size:24px;
+  font-weight:700;
+  color:var(--accent);
+}
+.search{
+  width:320px;
+  max-width:40vw;
+  padding:10px 16px;
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-radius:999px;
+  color:var(--txt);
+  font-size:14px;
+}
+nav{
+  display:flex;
+  align-items:center;
+}
+.nav-link{
+  padding:8px 12px;
+  border-radius:999px;
+  color:#4b5563;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:500;
+  margin-left:8px;
+  border:1px solid transparent;
+}
+.nav-link.active{
+  background:var(--accent);
+  color:#ffffff;
+}
+
+/* Buttons */
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 18px;
+  border:1px solid transparent;
+  border-radius:8px;
+  font-weight:500;
+  text-decoration:none;
+  transition:all .15s;
+  cursor:pointer;
+  background:#ffffff;
+  color:var(--txt);
+  border-color:var(--line);
+}
+.btn-primary{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#ffffff;
+}
+.btn:hover{
+  transform:translateY(-1px);
+  box-shadow:0 4px 12px rgba(0,0,0,.12);
+}
+
+/* Layout */
+
+.hero{
+  padding:60px 24px 40px;
+  background:linear-gradient(135deg,#e4ecff,#ffffff);
+  text-align:center;
+}
+.hero h1{
+  font-size:40px;
+  font-weight:700;
+  margin:0 0 16px;
+  line-height:1.2;
+}
+.hero p{
+  font-size:18px;
+  color:var(--muted);
+  margin:0 0 32px;
+  max-width:800px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.btn-group{
+  display:flex;
+  justify-content:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.section{
+  padding:32px 24px 40px;
+}
+.section h2, .section h1{
+  font-size:28px;
+  font-weight:700;
+  margin:0 0 24px;
+}
+
+/* Protocol tiles (Home) */
+
+.protocol-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:20px 20px 18px;
+  transition:all .15s;
+  cursor:pointer;
+}
+.card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 25px rgba(15,23,42,.12);
+  border-color:var(--accent);
+}
+.card-header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:16px;
+}
+.card-icon{
+  width:48px;
+  height:48px;
+  border-radius:16px;
+  background:#dbeafe;
+  color:#1d4ed8;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+}
+.card-title{
+  font-size:18px;
+  font-weight:600;
+  color:#111827;
+}
+.card-meta{
+  font-size:14px;
+  color:var(--muted);
+  margin-bottom:4px;
+}
+.card-meta strong{
+  color:#111827;
+}
+
+/* Comparison table */
+
+.table-container{
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:auto;
+  max-height:70vh;
+  background:var(--panel);
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px;
+}
+th,td{
+  padding:10px 10px;
+  border-bottom:1px solid var(--line);
+  text-align:left;
+  vertical-align:top;
+}
+th{
+  position:sticky;
+  top:0;
+  background:#e5edff;
+  color:#111827;
+  z-index:5;
+  font-weight:600;
+}
+tbody tr:nth-child(even) td{
+  background:#f9fafb;
+}
+tbody tr:hover td{
+  background:#eff6ff;
+}
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:20px;
+}
+.filter-group{
+  display:flex;
+  flex-direction:column;
+}
+.filter-label{
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:4px;
+}
+.filter-select,.filter-input{
+  padding:8px 12px;
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-radius:8px;
+  color:var(--txt);
+  font-size:14px;
+}
+.export-section{
+  margin-top:16px;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+/* Pages */
+
+.page{display:none}
+.page.active{display:block}
+
+.footer{
+  background:var(--panel);
+  border-top:1px solid var(--line);
+  padding:20px 24px;
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* Responsive */
+
+@media (max-width:768px){
+  .header{flex-direction:column;align-items:flex-start;gap:10px}
+  .search{width:100%;max-width:100%}
+  nav{margin-left:-8px;flex-wrap:wrap;margin-top:6px}
+  .btn-group{flex-direction:column;align-items:center}
+  .table-container{margin:0 -16px;}
+}
+</style>
+</head>
+
+<body>
+<header class="header">
+  <div class="logo">AutoNet Portal</div>
+  <input
+    type="text"
+    class="search"
+    id="global-search"
+    placeholder="Search protocols, files, signals..."
+    oninput="globalSearch(this.value)"
+  />
+  <nav>
+    <a href="#" class="nav-link active" id="nav-home" onclick="showPage('home');return false;">Home</a>
+    <a href="#" class="nav-link" id="nav-compare" onclick="showPage('compare');return false;">Compare</a>
+    <a href="#" class="nav-link" id="nav-viewer" onclick="showPage('viewer');return false;">File Viewer</a>
+    <a href="#" class="nav-link" id="nav-diagnostics" onclick="showPage('diagnostics');return false;">Diagnostics</a>
+    <a href="#" class="nav-link" id="nav-simulator" onclick="showPage('simulator');return false;">Simulator</a>
+  </nav>
+</header>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+  <section class="hero">
+    <h1>Compare, decode, simulate, and diagnose automotive networks</h1>
+    <p>One platform for protocol comparison, DBC/LDF/FIBEX/ODX analysis, diagnostics workflows, and virtual network simulation.</p>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="showPage('compare')">Compare protocols</button>
+      <button class="btn btn-primary" onclick="showPage('viewer')">View databases</button>
+      <button class="btn btn-primary" onclick="showPage('simulator')">Start simulator</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Protocol Library</h2>
+    <div class="protocol-grid">
+      <!-- CAN -->
+      <div class="card" onclick="showPage('compare')">
+        <div class="card-header">
+          <div class="card-icon">CAN</div>
+          <div>
+            <div class="card-title">CAN / CAN FD</div>
+            <div class="card-meta">1 Mbps / up to 5+ Mbps</div>
+          </div>
+        </div>
+        <div class="card-meta"><strong>DBC</strong> File format</div>
+        <div class="card-meta"><strong>Bus</strong> Topology</div>
+        <div class="card-meta"><strong>Powertrain</strong> Domain</div>
+      </div>
+
+      <!-- LIN -->
+      <div class="card" onclick="showPage('compare')">
+        <div class="card-header">
+          <div class="card-icon">LIN</div>
+          <div>
+            <div class="card-title">LIN</div>
+            <div class="card-meta">Up to 20 kbps</div>
+          </div>
+        </div>
+        <div class="card-meta"><strong>LDF</strong> File format</div>
+        <div class="card-meta"><strong>Bus</strong> Topology</div>
+        <div class="card-meta"><strong>Body</strong> Domain</div>
+      </div>
+
+      <!-- FlexRay -->
+      <div class="card" onclick="showPage('compare')">
+        <div class="card-header">
+          <div class="card-icon">FR</div>
+          <div>
+            <div class="card-title">FlexRay</div>
+            <div class="card-meta">Up to 10 Mbps</div>
+          </div>
+        </div>
+        <div class="card-meta"><strong>FIBEX</strong> File format</div>
+        <div class="card-meta"><strong>Bus/Star</strong> Topology</div>
+        <div class="card-meta"><strong>Chassis</strong> Domain</div>
+      </div>
+
+      <!-- Ethernet -->
+      <div class="card" onclick="showPage('compare')">
+        <div class="card-header">
+          <div class="card-icon">ETH</div>
+          <div>
+            <div class="card-title">Automotive Ethernet</div>
+            <div class="card-meta">100 Mbps+</div>
+          </div>
+        </div>
+        <div class="card-meta"><strong>ARXML</strong> File format</div>
+        <div class="card-meta"><strong>Switched</strong> Topology</div>
+        <div class="card-meta"><strong>ADAS</strong> Domain</div>
+      </div>
+
+      <!-- SENT -->
+      <div class="card" onclick="showPage('compare')">
+        <div class="card-header">
+          <div class="card-icon">SENT</div>
+          <div>
+            <div class="card-title">SENT</div>
+            <div class="card-meta">Sensor bus</div>
+          </div>
+        </div>
+        <div class="card-meta"><strong>Sensor config</strong> Format</div>
+        <div class="card-meta"><strong>Point-to-point</strong> Topology</div>
+        <div class="card-meta"><strong>Sensors</strong> Domain</div>
+      </div>
+
+      <!-- K-Line / Diagnostics -->
+      <div class="card" onclick="showPage('compare')">
+        <div class="card-header">
+          <div class="card-icon">DIAG</div>
+          <div>
+            <div class="card-title">K-Line / Diagnostics</div>
+            <div class="card-meta">Legacy</div>
+          </div>
+        </div>
+        <div class="card-meta"><strong>ODX/PDX</strong> Format</div>
+        <div class="card-meta"><strong>Single-wire</strong> Topology</div>
+        <div class="card-meta"><strong>Diagnostics</strong> Domain</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- COMPARISON PAGE -->
+<div id="compare" class="page">
+  <section class="section">
+    <h1>Protocol Comparison</h1>
+
+    <div class="filters">
+      <div class="filter-group">
+        <label class="filter-label">Speed</label>
+        <select class="filter-select">
+          <option>All speeds</option>
+          <option>Low (&lt;100kbps)</option>
+          <option>Medium (100kbps-1Mbps)</option>
+          <option>High (1Mbps+)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Topology</label>
+        <select class="filter-select">
+          <option>All</option>
+          <option>Bus</option>
+          <option>Point-to-point</option>
+          <option>Switched</option>
+          <option>Star</option>
+          <option>Ring</option>
+          <option>Daisy-chain</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">File format</label>
+        <select class="filter-select">
+          <option>All</option>
+          <option>DBC</option>
+          <option>LDF</option>
+          <option>FIBEX</option>
+          <option>ARXML</option>
+          <option>ODX</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">ECU domain</label>
+        <select class="filter-select">
+          <option>All</option>
+          <option>Body</option>
+          <option>Powertrain</option>
+          <option>Chassis</option>
+          <option>ADAS</option>
+          <option>Infotainment</option>
+          <option>Sensors</option>
+        </select>
+      </div>
+      <input type="text" class="filter-input" placeholder="Search text within rows...">
+      <button class="btn btn-primary" onclick="filterTable()">Apply filters</button>
+      <button class="btn" onclick="resetFilters()">Reset</button>
+    </div>
+
+    <div class="table-container">
+      <table id="comparison-table">
+        <thead>
+          <tr>
+            <th>Protocol</th>
+            <th>Connection type</th>
+            <th>Cable image</th>
+            <th>Physical connections</th>
+            <th>Voltage waveform</th>
+            <th>Waveform image</th>
+            <th>Hardware</th>
+            <th>Guidelines</th>
+            <th>Message format</th>
+            <th>File format</th>
+            <th>Use cases</th>
+            <th>Bandwidth</th>
+            <th>Topology</th>
+            <th>Arbitration</th>
+            <th>Termination</th>
+            <th>Signal levels</th>
+            <th>Max nodes</th>
+            <th>OSI layer</th>
+            <th>Tools</th>
+            <th>ECU domain</th>
+            <th>Standards</th>
+            <th>Payload examples</th>
+            <th>Frame size</th>
+            <th>Error handling</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- CAN / CAN FD -->
+          <tr>
+            <th>CAN / CAN FD</th>
+            <td>2-wire twisted differential bus with 120Ω termination</td>
+            <td><img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/20e986c6657e613a40d356646193ce263f2650b6.jpg" style="width:120px;height:70px"></td>
+            <td>CAN_H, CAN_L, ground, 120Ω terminations</td>
+            <td>Dominant/recessive differential</td>
+            <td><img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/bdf2f4e9219dd2c81b5d13405df2bb5a2baa4670.jpg" style="width:120px;height:70px"></td>
+            <td>CAN controller + transceiver</td>
+            <td>Multi-master arbitration by ID priority</td>
+            <td>SOF, arbitration, control, data, CRC, ACK</td>
+            <td>DBC, ARXML</td>
+            <td>Powertrain, chassis, diagnostics</td>
+            <td>1 Mbps / CAN FD higher</td>
+            <td>Bus</td>
+            <td>ID priority arbitration</td>
+            <td>120Ω at both ends</td>
+            <td>Differential ~2V dominant</td>
+            <td>Dozens of nodes</td>
+            <td>Physical + data link</td>
+            <td>CANalyzer, scope, DBC tools</td>
+            <td>Powertrain, chassis, body</td>
+            <td>ISO 11898</td>
+            <td>Engine speed, wheel speed, DTCs</td>
+            <td>Up to 8/64 bytes</td>
+            <td>CRC, retransmission</td>
+          </tr>
+
+          <!-- LIN -->
+          <tr>
+            <th>LIN</th>
+            <td>Single-wire bus with master/slave</td>
+            <td><img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/4bd6b3cad628eb46ed1379634a280bca52444e30.jpg" style="width:120px;height:70px"></td>
+            <td>One signal wire + ground; master pull-up</td>
+            <td>Single-ended 0V / 12V</td>
+            <td><img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/4a96580d2f41900eefe5e381c8a4dbd07aaf1efb.jpg" style="width:120px;height:70px"></td>
+            <td>LIN transceiver + UART</td>
+            <td>Single-master schedule</td>
+            <td>Break, sync, PID, data, checksum</td>
+            <td>LDF, ARXML</td>
+            <td>Body electronics</td>
+            <td>Up to 20 kbps</td>
+            <td>Bus</td>
+            <td>Master polling</td>
+            <td>Master pull-up</td>
+            <td>0V dominant / 12V recessive</td>
+            <td>~16 slaves + master</td>
+            <td>Physical + data link</td>
+            <td>LIN analyzer, scope</td>
+            <td>Body, comfort</td>
+            <td>ISO 17987</td>
+            <td>Window position, HVAC</td>
+            <td>0–8 data bytes</td>
+            <td>Checksum</td>
+          </tr>
+
+          <!-- (Add the remaining protocol rows here in the same pattern if you want full table) -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="export-section">
+      <button class="btn btn-primary" onclick="exportHTML()">Export HTML</button>
+      <button class="btn btn-primary" onclick="exportCSV()">Export CSV</button>
+      <button class="btn" onclick="shareView()">Share view</button>
+    </div>
+  </section>
+</div>
+
+<!-- Placeholder pages -->
+<div id="viewer" class="page">
+  <section class="section"><h1>File Viewer (placeholder)</h1><p>Hook up your DBC/LDF/FIBEX/ODX viewer here.</p></section>
+</div>
+
+<div id="diagnostics" class="page">
+  <section class="section"><h1>Diagnostics (placeholder)</h1><p>Diagnostics workflows will go here.</p></section>
+</div>
+
+<div id="simulator" class="page">
+  <section class="section"><h1>Simulator (placeholder)</h1><p>Virtual ECU/network simulation UI will go here.</p></section>
+</div>
+
+<footer class="footer">
+  Automotive Network Portal prototype | © 2026
+</footer>
+
+<script>
+function showPage(pageId){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+
+  document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));
+  const map={home:'nav-home',compare:'nav-compare',viewer:'nav-viewer',diagnostics:'nav-diagnostics',simulator:'nav-simulator'};
+  document.getElementById(map[pageId]).classList.add('active');
+}
+
+// Global search (top bar)
+function globalSearch(query) {
+  const q = query.toLowerCase();
+  const table = document.getElementById('comparison-table');
+  if (!table) return;
+  const rows = table.querySelectorAll('tbody tr');
+
+  rows.forEach(row => {
+    const text = row.innerText.toLowerCase();
+    row.style.display = q && !text.includes(q) ? 'none' : 'table-row';
+  });
+}
+
+// Filters on comparison page
+function filterTable() {
+  const table = document.getElementById('comparison-table');
+  const rows  = Array.from(table.querySelectorAll('tbody tr'));
+
+  const selects = document.querySelectorAll('.filter-select');
+  const speedSel = selects[0].value;
+  const topoSel  = selects[1].value;
+  const fileSel  = selects[2].value;
+  const ecuSel   = selects[3].value;
+  const text     = document.querySelector('.filter-input').value.toLowerCase();
+
+  const noFilters =
+    speedSel === 'All speeds' &&
+    topoSel  === 'All' &&
+    fileSel  === 'All' &&
+    ecuSel   === 'All' &&
+    !text;
+
+  rows.forEach(row => {
+    if (noFilters) {
+      row.style.display = 'table-row';
+      return;
+    }
+
+    const cells    = row.querySelectorAll('td,th');
+    const bandwidth = cells[11].textContent.toLowerCase();
+    const topo      = cells[12].textContent.toLowerCase();
+    const fileFmt   = cells[9].textContent.toLowerCase();
+    const ecu       = cells[19].textContent.toLowerCase();
+    const rowText   = row.innerText.toLowerCase();
+
+    let ok = true;
+
+    if (speedSel === 'Low (<100kbps)' && !bandwidth.includes('kbps')) ok = false;
+    if (speedSel === 'Medium (100kbps-1Mbps)' &&
+        !(bandwidth.includes('kbps') || bandwidth.includes('1 mbps')))
+      ok = false;
+    if (speedSel === 'High (1Mbps+)' && !bandwidth.includes('mbps')) ok = false;
+
+    if (topoSel !== 'All' && !topo.includes(topoSel.toLowerCase())) ok = false;
+    if (fileSel !== 'All' && !fileFmt.includes(fileSel.toLowerCase())) ok = false;
+    if (ecuSel  !== 'All' && !ecu.includes(ecuSel.toLowerCase())) ok = false;
+    if (text && !rowText.includes(text)) ok = false;
+
+    row.style.display = ok ? 'table-row' : 'none';
+  });
+}
+
+function resetFilters(){
+  document.querySelectorAll('.filter-select').forEach(sel=>sel.selectedIndex=0);
+  document.querySelector('.filter-input').value='';
+  filterTable();
+}
+
+// Exports
+function exportCSV(){
+  const table=document.getElementById('comparison-table');
+  let csv='';
+  table.querySelectorAll('tr').forEach(tr=>{
+    const cells=tr.querySelectorAll('th,td');
+    const row=Array.from(cells)
+      .map(c=>`"${c.textContent.replace(/"/g,'""')}"`)
+      .join(',');
+    csv+=row+"\n";
+  });
+  const blob=new Blob([csv],{type:'text/csv'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='protocol_comparison.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function exportHTML(){
+  const blob=new Blob([document.documentElement.outerHTML],{type:'text/html'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='protocol_comparison.html';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function shareView(){
+  const url=window.location.href.split('#')[0] + '#compare';
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(url);
+    alert('Link copied: '+url);
+  }else{
+    alert('Share this URL: '+url);
+  }
+}
+</script>
+</body>
+</html>
