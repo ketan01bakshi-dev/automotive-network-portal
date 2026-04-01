@@ -134,8 +134,7 @@ nav{
   margin:0 0 24px;
 }
 
-/* Protocol tiles (Home) */
-
+/* Protocol tiles (Home) – unused now but kept */
 .protocol-grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
@@ -254,6 +253,8 @@ tbody tr:hover td{
 .page{display:none}
 .page.active{display:block}
 
+/* Footer */
+
 .footer{
   background:var(--panel);
   border-top:1px solid var(--line);
@@ -261,6 +262,28 @@ tbody tr:hover td{
   text-align:center;
   color:var(--muted);
   font-size:14px;
+}
+
+/* Modal */
+
+#protocol-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(15,23,42,0.45);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:50;
+}
+#protocol-modal .modal-content{
+  background:#ffffff;
+  max-width:900px;
+  width:90%;
+  max-height:80vh;
+  overflow:auto;
+  border-radius:16px;
+  box-shadow:0 20px 60px rgba(15,23,42,0.3);
+  padding:24px;
 }
 
 /* Responsive */
@@ -308,91 +331,189 @@ tbody tr:hover td{
 
   <section class="section">
     <h2>Protocol Library</h2>
-    <div class="protocol-grid">
-      <!-- CAN -->
-      <div class="card" onclick="showPage('compare')">
-        <div class="card-header">
-          <div class="card-icon">CAN</div>
-          <div>
-            <div class="card-title">CAN / CAN FD</div>
-            <div class="card-meta">1 Mbps / up to 5+ Mbps</div>
-          </div>
-        </div>
-        <div class="card-meta"><strong>DBC</strong> File format</div>
-        <div class="card-meta"><strong>Bus</strong> Topology</div>
-        <div class="card-meta"><strong>Powertrain</strong> Domain</div>
+
+    <!-- Timeline styles -->
+    <style>
+      .timeline-wrapper{
+        margin-top:8px;
+        padding:20px 16px 8px;
+        background:var(--panel);
+        border-radius:16px;
+        border:1px solid var(--line);
+        overflow-x:auto;
+      }
+      .timeline{
+        position:relative;
+        padding:30px 0 10px;
+        min-width:720px;
+      }
+      .timeline-line{
+        position:absolute;
+        left:0;
+        right:0;
+        top:50px;
+        height:3px;
+        background:linear-gradient(90deg,#93c5fd,#d1d5db);
+      }
+      .timeline-scale{
+        display:flex;
+        justify-content:space-between;
+        font-size:11px;
+        color:var(--muted);
+        margin-bottom:8px;
+      }
+      .timeline-events{
+        position:relative;
+        display:flex;
+        justify-content:space-between;
+        align-items:flex-start;
+      }
+      .timeline-event{
+        position:relative;
+        text-align:center;
+        width:90px;
+      }
+      .timeline-dot{
+        width:14px;
+        height:14px;
+        border-radius:999px;
+        background:#1d4ed8;
+        border:2px solid #ffffff;
+        box-shadow:0 0 0 3px rgba(37,99,235,0.25);
+        margin:0 auto 6px;
+      }
+      .timeline-icon{
+        width:50px;
+        height:50px;
+        border-radius:16px;
+        background:#dbeafe;
+        color:#1d4ed8;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-weight:700;
+        margin:0 auto 4px;
+        cursor:pointer;
+        transition:transform .15s, box-shadow .15s;
+      }
+      .timeline-icon:hover{
+        transform:translateY(-3px);
+        box-shadow:0 8px 20px rgba(15,23,42,0.25);
+      }
+      .timeline-name{
+        font-size:12px;
+        font-weight:600;
+      }
+      .timeline-year{
+        font-size:11px;
+        color:var(--muted);
+      }
+      .timeline-delta{
+        font-size:10px;
+        color:#16a34a;
+        margin-top:2px;
+      }
+      @media (max-width:768px){
+        .timeline{min-width:640px;}
+      }
+    </style>
+
+    <div class="timeline-wrapper">
+      <div class="timeline-scale">
+        <span>1970s</span>
+        <span>1980s</span>
+        <span>1990s</span>
+        <span>2000s</span>
+        <span>2010s</span>
       </div>
 
-      <!-- LIN -->
-      <div class="card" onclick="showPage('compare')">
-        <div class="card-header">
-          <div class="card-icon">LIN</div>
-          <div>
-            <div class="card-title">LIN</div>
-            <div class="card-meta">Up to 20 kbps</div>
-          </div>
-        </div>
-        <div class="card-meta"><strong>LDF</strong> File format</div>
-        <div class="card-meta"><strong>Bus</strong> Topology</div>
-        <div class="card-meta"><strong>Body</strong> Domain</div>
-      </div>
+      <div class="timeline">
+        <div class="timeline-line"></div>
+        <div class="timeline-events">
 
-      <!-- FlexRay -->
-      <div class="card" onclick="showPage('compare')">
-        <div class="card-header">
-          <div class="card-icon">FR</div>
-          <div>
-            <div class="card-title">FlexRay</div>
-            <div class="card-meta">Up to 10 Mbps</div>
+          <!-- Hardwired I/O – pre‑bus era -->
+          <div class="timeline-event">
+            <div class="timeline-icon" onclick="openProtocolModal('hardwired')">IO</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-name">Hardwired I/O</div>
+            <div class="timeline-year">1970s–80s</div>
+            <div class="timeline-delta">Baseline: point‑to‑point wiring</div>
           </div>
-        </div>
-        <div class="card-meta"><strong>FIBEX</strong> File format</div>
-        <div class="card-meta"><strong>Bus/Star</strong> Topology</div>
-        <div class="card-meta"><strong>Chassis</strong> Domain</div>
-      </div>
 
-      <!-- Ethernet -->
-      <div class="card" onclick="showPage('compare')">
-        <div class="card-header">
-          <div class="card-icon">ETH</div>
-          <div>
-            <div class="card-title">Automotive Ethernet</div>
-            <div class="card-meta">100 Mbps+</div>
+          <!-- 1-Wire ~1989 -->
+          <div class="timeline-event">
+            <div class="timeline-icon" onclick="openProtocolModal('onewire')">1W</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-name">1‑Wire</div>
+            <div class="timeline-year">~1989</div>
+            <div class="timeline-delta">Single‑wire ID & sensors</div>
           </div>
-        </div>
-        <div class="card-meta"><strong>ARXML</strong> File format</div>
-        <div class="card-meta"><strong>Switched</strong> Topology</div>
-        <div class="card-meta"><strong>ADAS</strong> Domain</div>
-      </div>
 
-      <!-- SENT -->
-      <div class="card" onclick="showPage('compare')">
-        <div class="card-header">
-          <div class="card-icon">SENT</div>
-          <div>
-            <div class="card-title">SENT</div>
-            <div class="card-meta">Sensor bus</div>
+          <!-- CAN 1986 -->
+          <div class="timeline-event">
+            <div class="timeline-icon" onclick="openProtocolModal('can')">CAN</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-name">CAN</div>
+            <div class="timeline-year">1986</div>
+            <div class="timeline-delta">Shared bus replaces I/O</div>
           </div>
-        </div>
-        <div class="card-meta"><strong>Sensor config</strong> Format</div>
-        <div class="card-meta"><strong>Point-to-point</strong> Topology</div>
-        <div class="card-meta"><strong>Sensors</strong> Domain</div>
-      </div>
 
-      <!-- K-Line / Diagnostics -->
-      <div class="card" onclick="showPage('compare')">
-        <div class="card-header">
-          <div class="card-icon">DIAG</div>
-          <div>
-            <div class="card-title">K-Line / Diagnostics</div>
-            <div class="card-meta">Legacy</div>
+          <!-- LIN ~1999 -->
+          <div class="timeline-event">
+            <div class="timeline-icon" onclick="openProtocolModal('lin')">LIN</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-name">LIN</div>
+            <div class="timeline-year">1999</div>
+            <div class="timeline-delta">Low‑cost supplement to CAN</div>
           </div>
+
+          <!-- MOST ~2001 -->
+          <div class="timeline-event">
+            <div class="timeline-icon" onclick="openProtocolModal('most')">MO</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-name">MOST</div>
+            <div class="timeline-year">2000s</div>
+            <div class="timeline-delta">High‑bandwidth infotainment</div>
+          </div>
+
+          <!-- FlexRay 2000s -->
+          <div class="timeline-event">
+            <div class="timeline-icon" onclick="openProtocolModal('flexray')">FR</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-name">FlexRay</div>
+            <div class="timeline-year">2000s</div>
+            <div class="timeline-delta">Deterministic, fault‑tolerant</div>
+          </div>
+
+          <!-- SENT mid‑2000s -->
+          <div class="timeline-event">
+            <div class="timeline-icon" onclick="openProtocolModal('sent')">SENT</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-name">SENT</div>
+            <div class="timeline-year">2000s</div>
+            <div class="timeline-delta">Low‑cost high‑res sensing</div>
+          </div>
+
+          <!-- Automotive Ethernet ~2010s -->
+          <div class="timeline-event">
+            <div class="timeline-icon" onclick="openProtocolModal('eth')">ETH</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-name">Automotive Ethernet</div>
+            <div class="timeline-year">2010s</div>
+            <div class="timeline-delta">Gbps backbone for ADAS</div>
+          </div>
+
         </div>
-        <div class="card-meta"><strong>ODX/PDX</strong> Format</div>
-        <div class="card-meta"><strong>Single-wire</strong> Topology</div>
-        <div class="card-meta"><strong>Diagnostics</strong> Domain</div>
       </div>
     </div>
+
+    <!-- OSI button under timeline -->
+    <div style="margin-top:20px; display:flex; justify-content:flex-end;">
+      <button class="btn" onclick="openOsiModal()">
+        OSI layers in automotive networks
+      </button>
+    </div>
+
   </section>
 </div>
 
@@ -538,7 +659,34 @@ tbody tr:hover td{
             <td>Checksum</td>
           </tr>
 
-          <!-- (Add the remaining protocol rows here in the same pattern if you want full table) -->
+          <!-- 1-Wire -->
+          <tr>
+            <th>1‑Wire</th>
+            <td>Single data wire plus ground; open‑drain, pull‑up to idle high.</td>
+            <td></td>
+            <td>Data line (DQ) and ground; devices often parasitically powered from the data line.</td>
+            <td>Idle high; short low pulse = logic 1, longer low pulse = logic 0 within each time slot.</td>
+            <td></td>
+            <td>1‑Wire master + 1‑Wire slave ICs (sensors, ID chips).</td>
+            <td>Master‑controlled reset, presence detect, ROM ID search, then function commands.</td>
+            <td>Reset + presence pulse; ROM commands; function commands; data time slots.</td>
+            <td>Datasheets / configuration memory</td>
+            <td>Temperature sensors, identification, small sensor networks.</td>
+            <td>Standard mode ~16 kbps, Overdrive faster.</td>
+            <td>Single‑wire bus</td>
+            <td>Single master; devices selected by unique 64‑bit ROM ID.</td>
+            <td>Resistive pull‑up to V<sub>CC</sub></td>
+            <td>Single‑ended; pulled low for signaling, high when idle.</td>
+            <td>Many slaves on one bus (limited by capacitance and timing).</td>
+            <td>Physical + data link</td>
+            <td>Logic analyzer or scope with 1‑Wire decode (e.g., PicoScope).</td>
+            <td>Sensors, ID, small peripherals</td>
+            <td>Maxim/Dallas 1‑Wire standard.</td>
+            <td>Temperature reading, serial number, configuration bytes.</td>
+            <td>Series of time slots; no fixed “frame size”.</td>
+            <td>CRC in ROM IDs and data fields.</td>
+          </tr>
+
         </tbody>
       </table>
     </div>
@@ -551,7 +699,7 @@ tbody tr:hover td{
   </section>
 </div>
 
-<!-- Placeholder pages -->
+<!-- Placeholder pages for now -->
 <div id="viewer" class="page">
   <section class="section"><h1>File Viewer (placeholder)</h1><p>Hook up your DBC/LDF/FIBEX/ODX viewer here.</p></section>
 </div>
@@ -564,8 +712,35 @@ tbody tr:hover td{
   <section class="section"><h1>Simulator (placeholder)</h1><p>Virtual ECU/network simulation UI will go here.</p></section>
 </div>
 
+<!-- Protocol modal -->
+<div id="protocol-modal">
+  <div class="modal-content">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h2 id="protocol-modal-title" style="margin:0;font-size:22px;"></h2>
+      <button class="btn" onclick="closeProtocolModal()">Close</button>
+    </div>
+    <div id="protocol-modal-content" style="font-size:14px;color:#374151;line-height:1.5;"></div>
+  </div>
+</div>
+
+<!-- OSI layers modal -->
+<div id="osi-modal" style="position:fixed;inset:0;background:rgba(15,23,42,0.45);display:none;align-items:center;justify-content:center;z-index:50;">
+  <div style="background:#ffffff;max-width:900px;width:90%;max-height:80vh;overflow:auto;border-radius:16px;box-shadow:0 20px 60px rgba(15,23,42,0.3);padding:24px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h2 style="margin:0;font-size:22px;">OSI layers in automotive networks</h2>
+      <button class="btn" onclick="closeOsiModal()">Close</button>
+    </div>
+
+    <div>
+      <img src="https://www.imperva.com/learn/wp-content/uploads/sites/13/2020/02/OSI-7-layers.jpg"
+           alt="OSI 7 layers diagram"
+           style="max-width:100%;border-radius:8px;border:1px solid #d1d5db;">
+    </div>
+  </div>
+</div>
+
 <footer class="footer">
-  Automotive Network Portal prototype | © 2026
+  Automotive Network Portal prototype | © 2026 | Author: Ketan
 </footer>
 
 <script>
@@ -578,20 +753,27 @@ function showPage(pageId){
   document.getElementById(map[pageId]).classList.add('active');
 }
 
-// Global search (top bar)
+// Global search
 function globalSearch(query) {
   const q = query.toLowerCase();
-  const table = document.getElementById('comparison-table');
-  if (!table) return;
-  const rows = table.querySelectorAll('tbody tr');
 
-  rows.forEach(row => {
-    const text = row.innerText.toLowerCase();
-    row.style.display = q && !text.includes(q) ? 'none' : 'table-row';
+  const table = document.getElementById('comparison-table');
+  if (table) {
+    const rows = table.querySelectorAll('tbody tr');
+    rows.forEach(row => {
+      const text = row.innerText.toLowerCase();
+      row.style.display = q && !text.includes(q) ? 'none' : 'table-row';
+    });
+  }
+
+  const tiles = document.querySelectorAll('.protocol-grid .card');
+  tiles.forEach(tile => {
+    const text = tile.innerText.toLowerCase();
+    tile.style.display = q && !text.includes(q) ? 'none' : 'block';
   });
 }
 
-// Filters on comparison page
+// Filters
 function filterTable() {
   const table = document.getElementById('comparison-table');
   const rows  = Array.from(table.querySelectorAll('tbody tr'));
@@ -682,6 +864,211 @@ function shareView(){
   }else{
     alert('Share this URL: '+url);
   }
+}
+
+// Protocol details for modal
+const PROTOCOL_DETAILS = {
+  hardwired: {
+    title: "Hardwired I/O",
+    html: `
+      <p><strong>Physical Connection:</strong> Usually 1 signal wire + ground or signal/return pair; no shared bus. Point-to-point wires, relays, switches, discrete sensor lines.</p>
+      <img src="1-Test-Arduino_SMALL.jpg"
+           alt="Automotive hardwired cable" style="max-width:100%;border-radius:8px;border:1px solid #d1d5db;margin-bottom:12px;">
+      <img src="https://www.centralwires.com/wp-content/uploads/2024/08/PVC-automotive-wire-1-277x300.webp"
+           alt="Automotive hardwired cable" style="max-width:100%;border-radius:8px;border:1px solid #d1d5db;margin-bottom:12px;">
+      <p> Hardware: GPIO, ADC, comparators, relay drivers; no bus transceiver.</p>
+      <img src="hardwired_io_block_clean.png"
+           alt="Hardwired I/O block diagram: GPIO, ADC, comparator and relay driver paths"
+           style="max-width:100%;border-radius:8px;border:1px solid #d1d5db;margin:8px 0 12px;">
+
+      <p><strong>Waveform:</strong> DC, PWM, analog voltage, or pulses; simple single-ended.</p>
+      <img src="https://leecuriosity.com/wp-content/uploads/2025/05/PWM.png"
+           alt="PWM hardwired waveform" style="max-width:100%;border-radius:8px;border:1px solid #d1d5db;margin-bottom:12px;">
+
+
+
+      <p><strong>Message format:</strong> No frame structure; information is in voltage level, pulse width, frequency, or analog value.</p>
+      <img src="Hardwired IO.png"
+     alt="OSI stack for hardwired automotive I/O highlighting only L1 and L7"
+     style="max-width:100%;border-radius:8px;border:1px solid #d1d5db;margin:8px 0 12px;">
+
+      <p><strong>Use cases:</strong> Lamps, switches, relays, simple sensors, direct actuators.</p>
+
+      <p><strong>File format:</strong> I/O map / wiring diagram.</p>
+      <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/7cb76ff6-0004-489d-ae28-3f9724b091c6.png"
+           alt="Simple Excel-style I/O map table for an automotive ECU"
+           style="max-width:100%;border-radius:8px;border:1px solid #d1d5db;margin:8px 0 12px;">
+    `
+  },
+  onewire: {
+    title: "1‑Wire Serial Protocol",
+    html: `
+      <img src="1 wire OSI.png"
+           alt="1‑Wire connection with master, pull‑up resistor, and slaves on a single data line"
+           style="max-width:100%;border-radius:8px;border:1px solid #d1d5db;margin:8px 0 12px;">
+      <p><strong>Physical Connection:</strong> Single data wire plus ground; open‑drain bus with a pull‑up resistor so the line idles high. The master and all slaves share one DQ line; most slaves can be parasitically powered from the data line when it is high.</p> 
+
+      <p><strong>Waveform:</strong> Communication is in time slots; a short low pulse at the start of the slot (typically 1-15 µs) encodes logic 1, a longer low pulse (typically 60 µs) encodes logic 0. The master holds the line low for &gt; 480 µs to reset the bus, then releases it; all slaves respond with a low “presence” pulse of 60–240 µs to indicate they are present.</p>
+            
+      <p><strong>Device addressing:</strong> Each slave has a unique 64‑bit ROM ID (family code, 48‑bit serial, 8‑bit CRC). The master discovers and selects devices using ROM commands, then issues function commands to read or write data.</p>
+
+      <p><strong>Data transfer mechanism:</strong></p>
+      <img src="1 Wire Data Transfer.png"
+           alt="1 Wire Data Transfer"
+           style="max-width:100%;border-radius:8px;border:1px solid #d1d5db;margin:8px 0 12px;">
+      
+      <p><strong>Typical data rates:</strong> Standard mode uses 60 µs time slots (~16 kbps); Overdrive mode uses 8 µs slots for higher throughput.</p>
+
+      <p><strong>Use cases:</strong> Temperature and environmental sensors, electronic ID / serial‑number chips, small sensor clusters where minimal wiring is important.</p>
+      
+      <p><strong>File Format:</strong> </p>
+      <img src="1 Wire VMM.png"
+           alt="1 Wire Data Transfer"
+           style="max-width:100%;border-radius:8px;border:1px solid #d1d5db;margin:8px 0 12px;">
+      
+    `
+  },
+  can: {
+    title: "CAN / CAN FD",
+    html: `
+      <p><strong>Connection type:</strong> 2‑wire twisted differential bus with 120Ω termination at both ends.</p>
+      <p><strong>Physical:</strong> CAN_H, CAN_L, ground; optional shielding.</p>
+      <p><strong>Waveform:</strong> Differential dominant (~2V) vs recessive (~0V); common‑mode ~2.5V.</p>
+
+      <p><strong>Physical connection example:</strong></p>
+      <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/20e986c6657e613a40d356646193ce263f2650b6.jpg"
+           alt="CAN physical wiring" style="max-width:100%;border-radius:8px;border:1px solid #d1d5db;margin-bottom:12px;">
+
+      <p><strong>Waveform example:</strong></p>
+      <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/bdf2f4e9219dd2c81b5d13405df2bb5a2baa4670.jpg"
+           alt="CAN differential waveform" style="max-width:100%;border-radius:8px;border:1px solid #d1d5db;margin-bottom:12px;">
+
+      <p><strong>Hardware:</strong> CAN controller + transceiver (e.g. TJA1050, MCP2561).</p>
+      <p><strong>Protocol:</strong> Multi‑master, ID‑based arbitration, strong error detection and retransmission.</p>
+      <p><strong>Frame:</strong> SOF, arbitration ID (11/29‑bit), control, data (0‑8B / up to 64B for CAN FD), CRC, ACK, EOF.</p>
+      <p><strong>Use cases:</strong> Powertrain, chassis, body, diagnostics (OBD‑II, UDS).</p>
+      <p><strong>File format:</strong> DBC, ARXML.</p>
+    `
+  },
+  lin: {
+    title: "LIN",
+    html: `
+      <p><strong>Connection type:</strong> Single‑wire bus with one master and multiple slaves.</p>
+      <p><strong>Physical:</strong> One signal line + ground; master provides pull‑up.</p>
+      <p><strong>Waveform:</strong> Single‑ended 0V dominant / ~12V recessive.</p>
+
+      <p><strong>Physical connection example:</strong></p>
+      <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/4bd6b3cad628eb46ed1379634a280bca52444e30.jpg"
+           alt="LIN wiring" style="max-width:100%;border-radius:8px;border:1px solid #d1d5db;margin-bottom:12px;">
+
+      <p><strong>Waveform example:</strong></p>
+      <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/4a96580d2f41900eefe5e381c8a4dbd07aaf1efb.jpg"
+           alt="LIN waveform" style="max-width:100%;border-radius:8px;border:1px solid #d1d5db;margin-bottom:12px;">
+
+      <p><strong>Hardware:</strong> LIN transceiver + MCU UART.</p>
+      <p><strong>Protocol:</strong> Master‑scheduled header/response bus, low‑cost and low‑speed.</p>
+      <p><strong>Frame:</strong> Break, sync, PID, data bytes, checksum.</p>
+      <p><strong>Use cases:</strong> Windows, mirrors, seats, HVAC, lighting.</p>
+      <p><strong>File format:</strong> LDF, ARXML.</p>
+    `
+  },
+  flexray: {
+    title: "FlexRay",
+    html: `
+      <p><strong>Connection type:</strong> Differential bus with optional dual‑channel redundancy.</p>
+      <p><strong>Physical:</strong> Two‑wire differential pairs; bus/star/hybrid topologies.</p>
+      <p><strong>Waveform:</strong> Deterministic time‑slotted differential signaling up to 10 Mbps.</p>
+
+      <p><strong>Physical network example:</strong></p>
+      <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/5727d6532d9f290bf7fcf003af61173a366b133f.jpg"
+           alt="FlexRay network wiring" style="max-width:100%;border-radius:8px;border:1px solid #d1d5db;margin-bottom:12px;">
+
+      <p><strong>Waveform example:</strong></p>
+      <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/a0204a424b2ff9270cb9f9d51d8a5bc669f2847e.jpg"
+           alt="FlexRay differential waveform" style="max-width:100%;border-radius:8px;border:1px solid #d1d5db;margin-bottom:12px;">
+
+      <p><strong>Hardware:</strong> FlexRay controller + transceiver (e.g. TJA1080).</p>
+      <p><strong>Protocol:</strong> Time‑triggered cycles with static and dynamic segments; fault tolerant.</p>
+      <p><strong>Use cases:</strong> Safety‑critical x‑by‑wire, advanced chassis control.</p>
+      <p><strong>File format:</strong> FIBEX, ARXML.</p>
+    `
+  },
+  eth: {
+    title: "Automotive Ethernet",
+    html: `
+      <p><strong>Connection type:</strong> Single‑pair twisted copper for 100BASE‑T1 / 1000BASE‑T1.</p>
+      <p><strong>Physical:</strong> Balanced differential pair; point‑to‑point via switches.</p>
+      <p><strong>Waveform:</strong> High‑speed PAM3 (100BASE‑T1) differential signaling.</p>
+
+      <p><strong>Physical connection example:</strong></p>
+      <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/6ec3ea06001edf0fec0567dd5eb7cad3e3bb2ed8.jpg"
+           alt="Automotive Ethernet wiring / connector" style="max-width:100%;border-radius:8px;border:1px solid #d1d5db;margin-bottom:12px;">
+
+      <p><strong>Waveform example:</strong></p>
+      <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/acb244d88c06ba9718a925de6a6710194b4a9607.jpg"
+           alt="Automotive Ethernet waveform" style="max-width:100%;border-radius:8px;border:1px solid #d1d5db;margin-bottom:12px;">
+
+      <p><strong>Hardware:</strong> Ethernet MAC + automotive PHY (e.g. TJA1100).</p>
+      <p><strong>Protocol:</strong> IEEE 802.3 Ethernet with TSN/AVB for deterministic behavior.</p>
+      <p><strong>Use cases:</strong> ADAS cameras, radar, zonal backbones, OTA updates.</p>
+      <p><strong>File format:</strong> ARXML, SOME/IP service descriptions, ODX for diagnostics.</p>
+    `
+  },
+  most: {
+    title: "MOST (Media Oriented Systems Transport)",
+    html: `
+      <p><strong>Connection type:</strong> Optical or electrical ring for multimedia data.</p>
+      <p><strong>Physical:</strong> Plastic optical fiber (POF) or shielded twisted pair in ring topology.</p>
+      <p><strong>Waveform:</strong> High‑speed serial optical/electrical signaling; not typically probed directly.</p>
+
+      <p><strong>Physical connection example:</strong></p>
+      <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/ab82f3e7e2f7c96d00b13e95da2d3aa1f5c70d74.jpg"
+           alt="MOST fiber connector" style="max-width:100%;border-radius:8px;border:1px solid #d1d5db;margin-bottom:12px;">
+
+      <p><strong>Conceptual waveform:</strong> Framed serial data stream carrying audio/video channels.</p>
+
+      <p><strong>Protocol:</strong> Synchronous multimedia transport with timing master.</p>
+      <p><strong>Channels:</strong> Synchronous audio/video, asynchronous packets, control.</p>
+      <p><strong>Use cases:</strong> Legacy infotainment, audio/video distribution.</p>
+      <p><strong>File format:</strong> Vendor config, sometimes ARXML.</p>
+    `
+  },
+  sent: {
+    title: "SENT",
+    html: `
+      <p><strong>Connection type:</strong> Point‑to‑point unidirectional sensor‑to‑ECU link.</p>
+      <p><strong>Physical:</strong> 3 wires: power, ground, single data line.</p>
+      <p><strong>Waveform:</strong> Single‑ended time‑coded pulses; nibbles encoded in pulse width.</p>
+
+      <p><strong>Physical connection example:</strong></p>
+      <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/eb615a3695f137c2197f66a7a5b03ea341a6bc7d.jpg"
+           alt="SENT sensor wiring and waveform" style="max-width:100%;border-radius:8px;border:1px solid #d1d5db;margin-bottom:12px;">
+
+      <p><strong>Frame:</strong> Sync pulse, status nibble, data nibbles, CRC nibble, optional pause.</p>
+      <p><strong>Use cases:</strong> Pressure, temperature, position sensors.</p>
+      <p><strong>File format:</strong> Sensor spec / config files.</p>
+    `
+  }
+};
+
+function openProtocolModal(key){
+  const info = PROTOCOL_DETAILS[key];
+  if(!info) return;
+  document.getElementById('protocol-modal-title').textContent = info.title;
+  document.getElementById('protocol-modal-content').innerHTML = info.html;
+  document.getElementById('protocol-modal').style.display = 'flex';
+}
+
+function closeProtocolModal(){
+  document.getElementById('protocol-modal').style.display = 'none';
+}
+
+function openOsiModal(){
+  document.getElementById('osi-modal').style.display = 'flex';
+}
+
+function closeOsiModal(){
+  document.getElementById('osi-modal').style.display = 'none';
 }
 </script>
 </body>

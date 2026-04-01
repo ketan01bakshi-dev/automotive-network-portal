@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>1‑Wire Connection Type Demo</title>
+</head>
+<body style="font-family:system-ui,Arial,sans-serif;">
+  <h3>1‑Wire Serial Protocol – Connection Type</h3>
+
+  <svg width="600" height="140" viewBox="0 0 600 140"
+       xmlns="http://www.w3.org/2000/svg"
+       style="max-width:100%;border-radius:8px;border:1px solid #d1d5db;margin:8px 0 12px;">
+    <!-- Data line -->
+    <line x1="40" y1="70" x2="560" y2="70" stroke="#2563eb" stroke-width="2"/>
+    <text x="300" y="60" text-anchor="middle" font-size="12" fill="#2563eb">
+      1‑Wire data line (DQ)
+    </text>
+
+    <!-- Master box -->
+    <rect x="20" y="30" width="80" height="60" rx="6" ry="6"
+          fill="#eef2ff" stroke="#9ca3af"/>
+    <text x="60" y="55" text-anchor="middle" font-size="11" fill="#111827">Master</text>
+    <text x="60" y="70" text-anchor="middle" font-size="11" fill="#111827">MCU /</text>
+    <text x="60" y="84" text-anchor="middle" font-size="11" fill="#111827">Bridge</text>
+
+    <!-- Pull-up resistor -->
+    <line x1="130" y1="40" x2="130" y2="70" stroke="#374151" stroke-width="1.5"/>
+    <rect x="125" y="40" width="10" height="16"
+          fill="none" stroke="#374151" stroke-width="1.5"/>
+    <text x="130" y="30" text-anchor="middle" font-size="11" fill="#111827">Rpull‑up</text>
+    <text x="130" y="105" text-anchor="middle" font-size="11" fill="#6b7280">to VCC</text>
+
+    <!-- Slave 1 -->
+    <rect x="210" y="30" width="80" height="60" rx="6" ry="6"
+          fill="#ecfeff" stroke="#9ca3af"/>
+    <text x="250" y="55" text-anchor="middle" font-size="11" fill="#111827">Slave 1</text>
+    <text x="250" y="70" text-anchor="middle" font-size="11" fill="#6b7280">Sensor / ID</text>
+
+    <!-- Slave 2 -->
+    <rect x="330" y="30" width="80" height="60" rx="6" ry="6"
+          fill="#ecfeff" stroke="#9ca3af"/>
+    <text x="370" y="55" text-anchor="middle" font-size="11" fill="#111827">Slave 2</text>
+    <text x="370" y="70" text-anchor="middle" font-size="11" fill="#6b7280">Sensor</text>
+
+    <!-- Slave 3 -->
+    <rect x="450" y="30" width="80" height="60" rx="6" ry="6"
+          fill="#ecfeff" stroke="#9ca3af"/>
+    <text x="490" y="55" text-anchor="middle" font-size="11" fill="#111827">Slave 3</text>
+    <text x="490" y="70" text-anchor="middle" font-size="11" fill="#6b7280">Actuator</text>
+
+    <!-- Ground note -->
+    <text x="300" y="120" text-anchor="middle" font-size="11" fill="#6b7280">
+      All devices share the same ground + single open‑drain data wire
+    </text>
+  </svg>
+</body>
+</html>
